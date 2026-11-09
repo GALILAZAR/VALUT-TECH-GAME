@@ -8,9 +8,15 @@ let sequelize;
  */
 const getSequelize = () => {
   if (!sequelize) {
-    sequelize = new Sequelize(process.env.DATABASE_URL, {
+    const databaseUrl = process.env.DATABASE_URL || '';
+    const useSsl = databaseUrl.length > 0 && !/localhost|127\.0\.0\.1/.test(databaseUrl);
+
+    sequelize = new Sequelize(databaseUrl, {
       dialect: 'postgres',
       logging: false,
+      dialectOptions: useSsl
+        ? { ssl: { require: true, rejectUnauthorized: false } }
+        : {},
       define: {
         underscored: true, // Use snake_case for DB columns (e.g. created_at)
         timestamps: true,  // Auto-manage createdAt / updatedAt

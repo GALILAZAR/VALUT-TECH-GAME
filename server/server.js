@@ -19,10 +19,31 @@ const app = express();
 // Parse JSON request bodies
 app.use(express.json());
 
-// Enable CORS for the frontend dev server
+const extraOrigins = (process.env.CLIENT_ORIGIN || '')
+  .split(',')
+  .map((value) => value.trim())
+  .filter(Boolean);
+
+const localOrigins = ['http://localhost:5173', 'http://localhost:3000'];
+
+const isAllowedOrigin = (origin) => {
+  if (!origin) return true;
+  if (localOrigins.includes(origin) || extraOrigins.includes(origin)) return true;
+
+  try {
+    const { hostname, protocol } = new URL(origin);
+    return protocol === 'https:' && hostname.endsWith('.vercel.app');
+  } catch {
+    return false;
+  }
+};
+
+// Local dev, the deployed Vercel app, and any origin listed in CLIENT_ORIGIN
 app.use(
   cors({
-    origin: ['http://localhost:5173', 'http://localhost:3000'],
+    origin(origin, callback) {
+      callback(null, isAllowedOrigin(origin));
+    },
     credentials: true,
   })
 );
@@ -56,7 +77,7 @@ const PORT = process.env.PORT || 5000;
 // Connect to PostgreSQL & sync models before accepting requests
 await connectDB();
 
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`\n⚡ Vault-Tec Server running on port ${PORT}`);
   console.log(`   Health: http://localhost:${PORT}/api/health`);
   console.log(`   Auth:   http://localhost:${PORT}/api/auth`);
