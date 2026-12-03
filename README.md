@@ -75,6 +75,10 @@ Create a production frontend build with:
 npm run build
 ```
 
+### Deploy the frontend to Vercel
+
+Keep the Vercel project root set to the repository root. The root build command installs the frontend dependencies from `frontend/package-lock.json` before building, and `vercel.json` serves the generated `frontend/dist` files with SPA route fallback. Set `VITE_API_URL` in Vercel to the deployed backend API URL ending in `/api`.
+
 ## Application Routes
 
 | Path | Description |

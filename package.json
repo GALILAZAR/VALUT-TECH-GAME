@@ -7,7 +7,7 @@
     "backend": "cd backend && npm run dev",
     "dev": "concurrently \"npm run backend\" \"npm run frontend\"",
     "install-all": "npm install && cd frontend && npm install && cd ../backend && npm install",
-    "build": "cd frontend && npm run build"
+    "build": "npm --prefix frontend ci && npm --prefix frontend run build"
   },
   "keywords": [
     "memory-game",
