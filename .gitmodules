@@ -1,6 +1,0 @@
-[submodule "frontend"]
-	path = frontend
-	url = https://github.com/GALILAZAR/Memory_game_frontend.git
-[submodule "backend"]
-	path = backend
-	url = https://github.com/GALILAZAR/Memory_game_backend.git
