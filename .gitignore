@@ -3,10 +3,12 @@ node_modules/
 
 # Environment
 .env
-.env.local
+.env.*
+!.env.example
 
 # Build
-client/dist/
+dist/
+frontend/dist/
 
 # IDE
 .vscode/

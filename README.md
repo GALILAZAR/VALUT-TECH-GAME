@@ -34,7 +34,7 @@ npm run install-all
 
 ### Configure environment
 
-Configure the backend variables in `server/.env`:
+Configure the backend variables in `backend/.env`:
 
 ```env
 PORT=5000
@@ -44,7 +44,7 @@ JWT_SECRET=<a-long-random-secret>
 
 Create the `memorygame` database in PostgreSQL before starting the server. Sequelize connects to it and synchronizes the application models at startup.
 
-Optionally configure the frontend API URL in `client/.env`:
+Optionally configure the frontend API URL in `frontend/.env`:
 
 ```env
 VITE_API_URL=http://localhost:5000/api
@@ -65,8 +65,8 @@ The Vite development server is available at `http://localhost:5173`, and the API
 You can also run either part separately:
 
 ```bash
-npm run server
-npm run client
+npm run backend
+npm run frontend
 ```
 
 Create a production frontend build with:
@@ -106,8 +106,8 @@ All endpoints are prefixed with `/api`.
 ## Project Structure
 
 ```text
-client/   React application and Vite configuration
-server/   Express API, Sequelize models, routes, and controllers
+frontend/   React application and Vite configuration
+backend/    Express API, Sequelize models, routes, and controllers
 ```
 
 ## License
